@@ -10,10 +10,8 @@ import java.util.Scanner;
 
 
 public class EmployeeController {
-
     private int pageSize = 5;   // default page size
     private int currentPage = 1;
-
     Scanner scanner = new Scanner(System.in);
     private final EmployeeView view;
     private final EmployeeService service;
@@ -39,22 +37,33 @@ public class EmployeeController {
     }
 
     public void displayEmployees() {
-        int pageNumber = 1;
+
         EmployeeDb employeeDb = new EmployeeDb();
         int size = employeeDb.getEmployeeList().size();
-        int totalPages= (size+pageSize -1 )/pageSize;
+        int totalPages = (size + pageSize - 1) / pageSize;
         int offset = (currentPage - 1) * pageSize;
-        List<EmployeeResponse> employeeList = service.getAllEmployee(offset, pageSize);
+        List<EmployeeResponse> employeeList =
+                service.getAllEmployee(offset, pageSize);
         view.displayEmployeeTable(employeeList);
-        System.out.println("Page " + pageNumber + " of " + totalPages);
+        System.out.println("==>>>Page " + currentPage + " of " + totalPages + "<<<===");
     }
 
+
+
     public void nextPage() {
-        currentPage++;
+
+        EmployeeDb employeeDb = new EmployeeDb();
+        int size = employeeDb.getEmployeeList().size();
+        int totalPages = (size + pageSize - 1) / pageSize;
+        if (currentPage < totalPages) {
+            currentPage++;
+        }
         displayEmployees();
     }
 
+
     public void previousPage() {
+
         if (currentPage > 1) {
             currentPage--;
         }
@@ -62,7 +71,8 @@ public class EmployeeController {
     }
 
     public void goToPage() {
-        System.out.print("Enter page number to go to: ");
+
+        System.out.print("[+] Enter page number to go to: ");
         int page = scanner.nextInt();
         EmployeeDb employeeDb = new EmployeeDb();
         int size = employeeDb.getEmployeeList().size();
@@ -71,19 +81,20 @@ public class EmployeeController {
             currentPage = page;
             displayEmployees();
         } else {
-            System.out.println("Page must be between 1 and " + totalPages);
+            System.out.println(">>>Page must be between 1 and " + totalPages);
         }
     }
 
 
     public void delete() {
+
         EmployeeDeleteDto deleteDto = view.displayDeleteRequest();
         Long id = deleteDto.id();
         Boolean response = service.deleteById(id);
         if (response) {
-            System.out.println("[+] Employee with ID " + id + " has been deleted successfully.");
+            System.out.println(">>>> Employee with ID " + id + " has been deleted successfully.<<<<");
         } else {
-            System.out.println("[-] Employee with ID " + id + " was not found.");
+            System.out.println(">>>> Employee with ID " + id + " was not found.<<<<");
         }
     }
 
@@ -96,9 +107,11 @@ public class EmployeeController {
 
 
     public void setPageSize() {
-        System.out.print("Enter new page size: ");
+        System.out.print("[+] Enter new page size: ");
         try {
-            int newSize = Integer.parseInt(scanner.nextLine());
+            int newSize = scanner.nextInt();
+            scanner.nextLine();
+
             if (newSize <= 0) {
                 System.out.println("[-] Page size must be greater than 0.");
                 return;
@@ -107,8 +120,9 @@ public class EmployeeController {
             currentPage = 1;
             System.out.println("[+] Page size updated to " + pageSize);
             displayEmployees();
-        } catch (NumberFormatException e) {
+        } catch (Exception e) {
             System.out.println("[-] Invalid number!");
+            scanner.nextLine();
         }
     }
 
@@ -118,7 +132,11 @@ public class EmployeeController {
            int option=  view.showMenuAndGetOption();
            switch(option){
                case 1-> create();
-               case 2-> displayEmployees();
+               case 2-> {
+                   pageSize = 5;
+                   currentPage = 1;
+                   displayEmployees();
+               }
                case 3-> getById();
                case 4-> update();
                case 5-> delete();

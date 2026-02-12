@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EmployeeDaoImpl implements EmployeeDao{
-
     private final EmployeeDb employeeDb;
+
 
     public EmployeeDaoImpl(EmployeeDb employeeDb) {
         this.employeeDb = employeeDb;
@@ -24,26 +24,16 @@ public class EmployeeDaoImpl implements EmployeeDao{
     @Override
     public List<Employee> getAll(int offset, int limit) {
         List<Employee> all = employeeDb.getEmployeeList();
-
-        // Guard against negative offset
         if (offset < 0) {
             offset = 0;
         }
-
         int end = Math.min(offset + limit, all.size());
-
         if (offset >= all.size()) {
             return new ArrayList<>();
         }
-
         return all.subList(offset, end);
     }
 
-
-//    @Override
-//    public List<Employee> getAll() {
-//        return employeeDb.getEmployeeList();
-//    }
 
     @Override
     public Employee getById(Long id) {
@@ -58,13 +48,9 @@ public class EmployeeDaoImpl implements EmployeeDao{
     @Override
     public Employee updateById(Long id, Employee employee) {
         List<Employee> employees = employeeDb.getEmployeeList();
-
         for (int i = 0; i < employees.size(); i++) {
             if (employees.get(i).getId().equals(id)) {
-
-                // keep the same ID
                 employee.setId(id);
-
                 employees.set(i, employee);
                 return employee;
             }

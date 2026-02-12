@@ -60,7 +60,7 @@ public class EmployeeView {
         return new EmployeeDeleteDto(id);
     }
     public Long displayGetByIdRequest() {
-        System.out.print("Enter employee ID: ");
+        System.out.print("[+] Enter employee ID: ");
         return Long.parseLong(scanner.nextLine());
 
     }
@@ -72,6 +72,8 @@ public class EmployeeView {
         System.out.println("""
                
                
+               <<<<<Employee Management System>>>>>
+   
                1. Create Employee
                2. Get All
                3. Get By ID
@@ -83,9 +85,8 @@ public class EmployeeView {
                9. Previous page
                0. Exit
      
-       
                 """);
-        System.out.print("Choose an option: ");
+        System.out.print(">>>Choose an option: ");
         return Integer.parseInt(scanner.nextLine());
     }
 

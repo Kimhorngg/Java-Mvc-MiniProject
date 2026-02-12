@@ -27,7 +27,6 @@ public class EmployeeServiceImpl implements  EmployeeService{
         if(createDto.fullName().isBlank()){
             throw new EmployeeException("Name can't be blank");
         }
-
         if(createDto.hireDate().isAfter(LocalDate.now().minusYears(18))){
             throw new EmployeeException("Employee can't be below 18n or older");
         }
@@ -53,14 +52,10 @@ public class EmployeeServiceImpl implements  EmployeeService{
         if (dto.hireDate().isAfter(LocalDate.now().minusYears(18))) {
             throw new EmployeeException("Employee can't be below 18");
         }
-
-        // update existing object
         existingEmployee.setFullName(dto.fullName());
         existingEmployee.setSalary(dto.salary());
         existingEmployee.setHireDate(dto.hireDate());
-
         Employee updatedEmployee = dao.updateById(id, existingEmployee);
-
         return mapper.toEmployeeResponse(updatedEmployee);
     }
 
@@ -68,7 +63,6 @@ public class EmployeeServiceImpl implements  EmployeeService{
 
     @Override
     public Boolean deleteById(Long id) {
-
         Employee existingEmployee = dao.getById(id);
         if (existingEmployee == null) {
             return false;
